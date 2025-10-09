@@ -19,6 +19,7 @@ A Streamlit-based web app that uses OpenAI’s GPT models to automatically corre
 ---
 
 ## Project Structure
+```
 essay_corrector/
 │
 ├── app.py # Main Streamlit interface (two tabs: Corrector + Teacher Review)
@@ -30,6 +31,7 @@ essay_corrector/
 └── results/
 ├── corrections.jsonl # AI correction logs
 └── teacher_reviews.jsonl # Teacher review logs
+```
 
 Make sure you have your OpenAI API key before running!
 
