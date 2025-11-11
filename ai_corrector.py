@@ -1,4 +1,5 @@
 import os
+import uuid
 import json
 from typing import Dict, List
 from datetime import datetime
@@ -61,7 +62,10 @@ def correct_essay(text: str) -> Dict[str, object]:
     changes = data.get("changes", [])
 
     time_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    rec_id = str(uuid.uuid4())
+
     record = {
+        "id": rec_id,
         "timestamp": time_now,
         "input": text,
         "corrected": corrected,
