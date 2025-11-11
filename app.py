@@ -4,26 +4,28 @@ import json, os
 
 st.set_page_config(page_title="Essay Corrector", layout="centered")
 st.title("Essay Corrector")
-st.caption("Each correction is appended to a JSONL file for history tracking.")
 
-essay_text = st.text_area("Enter your essay here:", height = 100, placeholder="Paste or type your essay here...")
-submit_btn = st.button("Correct Essay", type = "primary")
+tabs = st.tabs(["Corrector", "Teacher Review"])
 
-if submit_btn:
-    if not essay_text.strip():
-        st.error("Please enter an essay first.")
-    else:
-        with st.spinner("Talking to AI..."):
-            try:
-                result = correct_essay(essay_text)
-            except CorrectionError as e:
-                st.error(str(e))
-            else:
-                st.success("Correction complete!")
-                st.text_area("Corrected essay", result["corrected"], height=100)
-                st.subheader("Feedback")
-                for f in result["feedback"]:
-                    st.markdown(f" - {f}")
-                st.info(f"Result saved.")
+with tabs[0]:
+    st.caption("Enter your essay on the left, view the AI-corrected version on the right.")
+    col1, col2 = st.columns(2)
 
-            
+    with col1:
+        st.subheader("You Essay")
+        essay = st.text_area(
+            "Input Essay",
+            height = 350,
+            placeholder = "Type or paste your essay here...",
+            label_visibility = "collapsed"
+        )
+
+        submit_btn = st.button("Submit", type = "primary")
+
+    with col2:
+        st.subheader("Corrected Essay")
+        corrected_placeholder = st.empty
+
+    if submit_btn:
+        if not essay.strip():
+            st.error("Please enter your essay first.")

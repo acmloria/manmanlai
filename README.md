@@ -21,16 +21,29 @@ A Streamlit-based web app that uses OpenAI’s GPT models to automatically corre
 ## Project Structure
 ```
 essay_corrector/
-│
-├── app.py # Main Streamlit interface (two tabs: Corrector + Teacher Review)
-├── ai_corrector.py # Handles OpenAI calls and saves results to JSONL
-├── prompts.py # Stores prompt templates for system and user
-├── openai_config.py # OpenAI API setup (reads key from .env or environment)
-├── teacher_review.py # Loads correction logs and saves teacher reviews
-├── requirements.txt # Python dependencies
-└── results/
-├── corrections.jsonl # AI correction logs
-└── teacher_reviews.jsonl # Teacher review logs
+├─ pyproject.toml
+├─ requirements.txt
+├─ .env.example
+├─ Makefile
+├─ .pre-commit-config.yaml
+├─ src/
+│  ├─ app.py
+│  ├─ essay_corrector/
+│  │  ├─ __init__.py
+│  │  ├─ config.py
+│  │  ├─ logging_setup.py
+│  │  ├─ prompts.py
+│  │  ├─ models.py
+│  │  ├─ services/
+│  │  │  ├─ correction_service.py
+│  │  │  └─ llm.py
+│  │  └─ storage/
+│  │     ├─ base.py
+│  │     └─ jsonl.py
+└─ tests/
+   ├─ test_models.py
+   └─ test_storage_jsonl.py
+
 ```
 
 Make sure you have your OpenAI API key before running!
